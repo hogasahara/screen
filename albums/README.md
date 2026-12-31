@@ -26,11 +26,6 @@ URL の `ixid` は Unsplash が付ける印で、鍵ではありません。取�
 | `field` 田園と空 | wheat field farmhouse clouds / rice paddies village / rolling farmland distant village / hay bales farm evening / country road farmhouse overcast |
 | `siberia` シベリアとソ連の団地 | soviet apartment blocks winter / russian village wooden houses snow / panel buildings courtyard winter / lake baikal winter village / russia small town film photography |
 | `rain` 雨と駅 | empty train station platform night / rainy street night reflections quiet / train window rain / small railway station dusk / wet street lamp evening town |
-
-次に集めるもの：
-
-| テーマ | 語 |
-| --- | --- |
 | `dawn` 夜明け前の店と市場 | closed shop front early morning street / empty market stalls street morning / bakery lit window before dawn / corner store storefront portra 400 / fish market harbour early morning |
 | `seaside` 冬の海辺の町 | seaside town winter empty promenade / off season beach kiosk closed / coastal town street parked cars overcast / seaside hotel facade overcast / beach huts winter grey sea |
 | `island` 島と渡し船 | small ferry dock island / ferry deck bench sea film / island village harbour houses / ferry terminal waiting room / fishing boats small island overcast |
@@ -40,3 +35,13 @@ URL の `ixid` は Unsplash が付ける印で、鍵ではありません。取�
 | `public` 誰もいない公共の場所 | empty public swimming pool building / empty waiting room chairs / empty school building courtyard / empty playground apartment overcast / laundromat interior empty |
 | `north` 北の果ての集落 | greenland houses village / iceland small town street houses / faroe islands village houses overcast / norway fishing village winter / longyearbyen houses |
 | `minimal` ミニマル（屋外） | lone house wide empty sky minimal / plain wall single window minimal muted / pier fog minimal calm / lone tree snow field minimal / single street lamp empty sky minimal / empty parking lot sky minimal / bus shelter lonely road / bench facing sea overcast / power lines pale sky minimal / fence in snow minimal / small boat calm water fog / house corner pastel wall sky |
+
+補充に使う語（まだ集めていないもの。枚数の少ない `north`・`seaside`・`island` を先に）：
+
+| テーマ | 語 |
+| --- | --- |
+| `north` | Nuuk apartment block / Sisimiut street / Iceland petrol station / Isafjordur street / Torshavn residential street / Vardo Norway street / Kirkenes street / Barentsburg building |
+| `seaside` | beach huts winter / closed ice cream kiosk seafront / seafront guesthouse facade / amusement arcade closed / empty seaside car park / Hokkaido coastal town / Jersey Shore winter motel |
+| `island` | ferry terminal parking lot / ferry ramp / ticket office pier / car ferry deck empty / fishing port Japan / Setouchi island port / Hebrides ferry slipway / Cheung Chau pier |
+| `pass` | mountain village street parked car film / mountain pass restaurant parking lot / bus stop mountain village / gas station mountains overcast / Kyrgyzstan village road |
+| `east` | osiedle blok parking / przystanek tramwajowy / panelák sídliště / bloc cartier Romania / garage row Poland / Ostrava street |
