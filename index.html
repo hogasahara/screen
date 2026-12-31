@@ -54,6 +54,8 @@
   #cap-title { font-size: clamp(14px, 1.35vw, 20px); letter-spacing: 0.06em; }
   #cap-title .fav { color: var(--amber); margin-right: 0.4em; }
   #cap-credit { font-size: clamp(11px, 0.95vw, 14px); letter-spacing: 0.08em; color: var(--paper-dim); margin-top: 0.15em; }
+  #cap-credit a { color: inherit; text-decoration: none; }
+  #cap-credit a:hover, #cap-credit a:focus-visible { text-decoration: underline; }
   #cap-debug { font-size: clamp(10px, 0.85vw, 12px); letter-spacing: 0.06em; color: var(--mist); margin-top: 0.5em; font-family: ui-monospace, Menlo, Consolas, monospace; }
   #clock { position: fixed; right: 4.5vw; bottom: 5vh; text-align: right; text-shadow: 0 1px 14px rgba(0,0,0,0.55); transition: opacity 1.5s; }
   #clock .time { font-size: clamp(34px, 5.2vw, 84px); font-weight: 300; letter-spacing: 0.05em; line-height: 1; }
@@ -178,6 +180,11 @@
   <section>
     <h2>写真の出どころ</h2>
     <label><input type="radio" name="source" value="commons" checked> Wikimedia Commons（鍵いらず）</label>
+    <label><input type="radio" name="source" value="albums"> 厳選アルバム（鍵いらず）</label>
+    <div class="sub" id="albumsBox" hidden>
+      <div id="albumList"></div>
+      <small id="albumNote">一枚ずつ選んだ Unsplash の写真です。どれも選ばなければ、全部を混ぜて流します。</small>
+    </div>
     <label><input type="radio" name="source" value="unsplash"> Unsplash（無料の鍵が必要、写真の質が高い）</label>
     <div class="sub" id="unsplashBox" hidden>
       <input type="password" id="unsplashKey" placeholder="Access Key を貼る" autocomplete="off">
@@ -384,11 +391,11 @@
                  'saint petersburg tram', 'saint petersburg suburb winter', { q: 'saint petersburg white nights', w: 0.4 },
                  { q: 'saint petersburg metro', w: 0.3 }, { q: 'saint petersburg bridge night', w: 0.3 }] },
   };
-  const SOURCE_NAMES = { commons: 'Wikimedia Commons', unsplash: 'Unsplash', flickr: 'Flickr', favorites: 'お気に入り', local: '自分のフォルダ' };
+  const SOURCE_NAMES = { commons: 'Wikimedia Commons', albums: '厳選アルバム', unsplash: 'Unsplash', flickr: 'Flickr', favorites: 'お気に入り', local: '自分のフォルダ' };
 
   // ---------- 設定（URLのハッシュに残す） ----------
   const state = {
-    source: 'commons', unsplashKey: '', flickrKey: '', themes: ['blue'],
+    source: 'commons', unsplashKey: '', flickrKey: '', themes: ['blue'], albums: [],
     interval: 30, tint: 28, rain: 0, rainBlur: false, rainShadow: 73, motion: true, caption: true, clock: true, world: true, debug: false,
     rainVol: 50, rainSounds: { light: 695571, mid: 393728, heavy: 705730 },   // 雨音の音量と、段階ごとに採用した Freesound の id
   };
@@ -405,6 +412,7 @@
   }
   loadState();
   if (!SOURCE_NAMES[state.source]) state.source = 'commons';
+  if (!Array.isArray(state.albums)) state.albums = [];
   if (!state.rainSounds || typeof state.rainSounds !== 'object') state.rainSounds = {};   // 中身は RAIN_SOUNDS の定義のあとで確かめる
 
   // ---------- DOM ----------
@@ -632,6 +640,44 @@
   }
   const FETCHERS = { commons: fetchCommons, unsplash: fetchUnsplash, flickr: fetchFlickr };
 
+  // 厳選アルバム：albums/albums.js（写真の所在と撮影者だけ）を、選んだときに一度だけ読み込む
+  let albumsPromise = null;
+  function loadAlbums() {
+    if (!albumsPromise) albumsPromise = new Promise((res, rej) => {
+      const sc = document.createElement('script'); sc.src = 'albums/albums.js';
+      sc.onload = () => { if (Array.isArray(window.AONO_ALBUMS)) { buildAlbumList(); res(); } else rej(new Error('albums')); };
+      sc.onerror = () => { sc.remove(); rej(new Error('albums')); };
+      document.head.appendChild(sc);
+    }).catch((e) => { albumsPromise = null; throw e; });
+    return albumsPromise;
+  }
+  function buildAlbumList() {
+    $('#albumList').textContent = '';
+    for (const a of window.AONO_ALBUMS) {
+      const label = document.createElement('label'), box = document.createElement('input');
+      box.type = 'checkbox'; box.name = 'album'; box.value = a.key; box.checked = state.albums.includes(a.key);
+      box.addEventListener('change', () => {
+        state.albums = [...document.querySelectorAll('input[name=album]:checked')].map((x) => x.value);
+        saveState(); restartSource();
+      });
+      label.append(box, ` ${a.name}（${a.photos.length}枚）`);
+      $('#albumList').appendChild(label);
+    }
+  }
+  // 画面を覆い、寄っても粗くならない幅。480px 刻みにして同じ写真のキャッシュを効かせる
+  function albumWidth() {
+    const w = Math.max(innerWidth, innerHeight * 1.5) * (window.devicePixelRatio || 1) * 1.1;
+    return Math.min(3840, Math.max(1440, Math.ceil(w / 480) * 480));
+  }
+  function albumPhotos() {
+    const all = window.AONO_ALBUMS || [], picked = all.filter((a) => state.albums.includes(a.key));
+    const w = albumWidth();
+    return (picked.length ? picked : all).flatMap((a) => a.photos.map((p) => ({
+      id: p.id, source: 'unsplash', theme: a.key, tierName: a.name, query: p.query, title: p.title, page: p.page, author: p.author,
+      credit: p.name + '　Unsplash', url: `${p.raw}&w=${w}&q=82&fm=jpg&fit=max`, thumb: `${p.raw}&w=480&q=60&fm=jpg&fit=max`,
+    })));
+  }
+
   function updateStatus() {
     if (!isApiSource(state.source)) return;
     const total = found[0] + found[1] + found[2];
@@ -720,6 +766,14 @@
       if (!pool.length) pool = shuffle(favorites.map((f) => ({ ...f, tierName: f.tier })));
       return pool.shift();
     }
+    if (state.source === 'albums') {
+      if (!pool.length) {
+        pool = shuffle(albumPhotos());
+        if (pool.length > 1 && currentPhoto && pool[0].id === currentPhoto.id) pool.push(pool.shift());   // 一巡のつなぎ目で同じ写真を続けない
+        if (pool.length) status.textContent = `${pool.length}枚を混ぜて流しています`;
+      }
+      return pool.shift() || null;
+    }
     if (pool.length < 6 && hasMore()) refill();
     if (!pool.length && !fetching && !hasMore()) recycle();
     return pool.shift() || null;
@@ -745,11 +799,17 @@
       img.style.transform = swap ? `scale(${s0}) translate(${x0}%, ${y0}%)` : `scale(${s1}) translate(${x1}%, ${y1}%)`;
     }));
   }
+  function link(text, href) {
+    const a = document.createElement('a'); a.textContent = text; a.href = href; a.target = '_blank'; a.rel = 'noopener'; return a;
+  }
   function renderCaption(photo) {
     capTitle.textContent = '';
     if (isFav(photo.id)) { const m = document.createElement('span'); m.className = 'fav'; m.textContent = '♥'; capTitle.appendChild(m); }
     capTitle.appendChild(document.createTextNode(photo.title || ''));
-    capCredit.textContent = photo.credit || '';
+    capCredit.textContent = '';
+    const byline = photo.source === 'unsplash' && photo.author && photo.page && /^(.*)　Unsplash$/.exec(photo.credit || '');
+    if (byline) capCredit.append(link(byline[1], `https://unsplash.com/@${encodeURIComponent(photo.author)}`), '　', link('Unsplash', photo.page));
+    else capCredit.textContent = photo.credit || '';
     const th = THEMES[photo.theme];
     capDebug.textContent = [SOURCE_NAMES[photo.source] || photo.source, th && th.name, photo.query && `"${photo.query}"`, photo.tierName].filter(Boolean).join('　');
   }
@@ -760,6 +820,7 @@
     advancing = true;
     clearTimeout(timer);
     let photo = null, loaded = null;
+    if (state.source === 'albums') { try { await loadAlbums(); } catch (e) { status.textContent = 'アルバムを読み込めませんでした。通信を確かめてください。'; } }
     for (let i = 0; i < 4 && !photo; i++) {
       const cand = nextPhoto();
       if (!cand) { if (isApiSource(state.source)) await refill(); continue; }
@@ -1197,6 +1258,7 @@
     capDebug.hidden = !state.debug;
     $('#intervalVal').textContent = state.interval + '秒';
     $('#tintVal').textContent = state.tint;
+    $('#albumsBox').hidden = state.source !== 'albums';
     $('#unsplashBox').hidden = state.source !== 'unsplash';
     $('#flickrBox').hidden = state.source !== 'flickr';
   }

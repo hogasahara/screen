@@ -43,6 +43,7 @@
 ### 写真の出どころ
 
 - **Wikimedia Commons**（既定、鍵いらず）
+- **厳選アルバム**（鍵いらず。一枚ずつ選んだ Unsplash の写真を、アルバムごとに、または全部混ぜて流す）
 - **Unsplash**（[無料の Access Key](https://unsplash.com/developers) が必要、写真の質が高い）
 - **Flickr**（API の鍵は Pro アカウント限定。持っている場合だけ）
 - **お気に入りだけ**（登録した写真を繰り返す）
@@ -67,7 +68,7 @@ Unsplash や Flickr の鍵も URL にだけ残るので、URL を人に渡すと
 ## 公開のしくみ
 
 `main` ブランチに push すると GitHub Actions（`.github/workflows/pages.yml`）が
-`index.html`、`manifest.json`、アイコン、雨の演出と雨音の `rain/` だけを集めて GitHub Pages に配置します。
+`index.html`、`manifest.json`、アイコン、雨の演出と雨音の `rain/`、厳選アルバムの一覧 `albums/albums.js` だけを集めて GitHub Pages に配置します。
 初回だけ、リポジトリの Settings → Pages → Build and deployment → Source を **GitHub Actions** にしてください。
 
 ## 手元で開く

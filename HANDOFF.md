@@ -1,10 +1,10 @@
 # 引き継ぎ書：青の時間（チル写真スクリーンセーバー）
 
-最終更新：2026-09-14（main = `c6d0e71`）
+最終更新：2026-12-31（main = `b06b5c0`。厳選アルバムは作業ブランチにあり、main へは未反映）
 
 - リポジトリ：https://github.com/hogasahara/screen
 - 公開 URL：https://hogasahara.github.io/screen/
-- 作業ブランチ：`claude/wizardly-volta-0kgqns`（会話ごとに変わる。前回は `claude/loving-johnson-vqalf9`）。main に早送りでマージして push すると GitHub Actions が公開する。
+- 作業ブランチ：`claude/serene-davinci-wgr5xj`（会話ごとに変わる。前回は `claude/wizardly-volta-0kgqns`）。main に早送りでマージして push すると GitHub Actions が公開する。
   マージは本人の指示で行う（「確認は不要で main にそのまま反映」と言われた回もある。その都度の指示に従う）
 - 会話は日本語。本人は実機で試して感想を返す。作成環境（Claude Code の遠隔コンテナ）には GPU も Unsplash の鍵も無い
 
@@ -41,7 +41,8 @@
 | `manifest.json`, `icon.svg`, `icon-192.png`, `icon-512.png` | ホーム画面に追加すると全画面で起動する PWA 設定とアイコン |
 | `rain/raindrop-fx.js`, `rain/LICENSE`, `rain/README.md` | 雨の演出ライブラリ [raindrop-fx](https://github.com/SardineFish/raindrop-fx) 1.0.8 の同梱（MIT、SardineFish）。雨をオンにしたときだけ読み込む |
 | `rain/sounds/*.mp3`, `rain/sounds/README.md` | 屋外の柔らかい雨音 3 本（Freesound、CC0、プレビュー品質の MP3、計 17MB。豪雨の 9 分が 11.7MB）と出どころ |
-| `.github/workflows/pages.yml` | main への push で `index.html`・`manifest.json`・アイコン・`rain/`（ライブラリと雨音）・`ai-heist/` を GitHub Pages に配置 |
+| `.github/workflows/pages.yml` | main への push で `index.html`・`manifest.json`・アイコン・`rain/`（ライブラリと雨音）・`albums/albums.js`・`ai-heist/` を GitHub Pages に配置 |
+| `albums/albums.js`, `albums/README.md` | 厳選アルバムの一覧（所在と撮影者だけ）と、選びかた・検索語。「厳選アルバム」を選んだときだけ読み込む |
 | `ai-heist/index.html` | 青の時間とは別の 1 枚ページ（本人が 2026-10 に直接 main に追加。この文書の対象外） |
 | `README.md` | 使いかた |
 | `HANDOFF.md` | この文書 |
@@ -54,6 +55,7 @@
 3. **Flickr**（コードはあるが、API キーは Pro アカウント限定になったので本人は使えない）
 4. **お気に入りだけ**（登録した写真を繰り返す）
 5. **自分のフォルダ**（端末内で完結）
+6. **厳選アルバム**（鍵不要）。`state.albums` に選んだアルバムの key を持ち、空なら全部。写真の幅は画面に合わせて 1440〜3840px
 
 鍵は URL のハッシュにだけ残り、リポジトリには入らない。
 
@@ -264,5 +266,6 @@
 - `saveState()` は `window.history.replaceState` を使う。スクリプトの中の `history` は写真の履歴の Map なので、素の `history.replaceState` は Map に当たって失敗する。2026-09-15 までこのバグで**設定が URL に残っていなかった**（お気に入りは `localStorage` なので無事）。ヘッドレスの iframe テストで見つけた。設定を触ったあと URL の `#` 以降が変わるかで確かめられる
 - Unsplash・Flickr の鍵をコードやコミットに入れない（URL ハッシュにだけ残る設計）
 - Commons の写真は CC 系。キャプションの撮影者・ライセンス表示は消さない。Margolies はパブリックドメイン
-- Unsplash は表示時に撮影者名を出す規約。キャプションを消せる設定はあるが既定では出す
+- Unsplash は表示時に撮影者名を出す規約。キャプションを消せる設定はあるが既定では出す。撮影者名はプロフィールへ、「Unsplash」は写真のページへのリンク
+- 厳選アルバムを Unsplash の写真で公開する可否は、音楽や雨などの付加価値を持つスクリーンセイバーとして適合している、という本人の判断（2026-12-31）。作成側では規約ページの全文を開けず、確かめていない
 - `rain/raindrop-fx.js` は MIT（SardineFish）。`rain/LICENSE` を一緒に配る

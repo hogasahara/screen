@@ -1,0 +1,42 @@
+# 厳選アルバム
+
+`albums.js` は、設定の「厳選アルバム」で流す写真の一覧です。写真は Unsplash から直接表示します。
+ここに置くのは所在（URL）、撮影者、写真のページ、当たった検索語だけで、写真のファイルも鍵も入れません。
+URL の `ixid` は Unsplash が付ける印で、鍵ではありません。取り除かずに残します。
+
+## 選びかた
+
+候補を検索で集め、テーマごとに下選びをしてから、大きな画像で見直して 25 枚前後に絞ります。良い写真が足りないテーマは、枚数を埋めません。
+
+- 被写体：誰も撮らないような普通の場所。交差点、店先、停まった車、電柱と電線、看板、平屋の建物。人の暮らしの痕跡はあるが、人はいないか小さい
+- 構図：水平で、正面から。立った高さ、中景。隅まで読める。スティーブン・ショア『Uncommon Places』の感覚（写真家ではなく、被写体・構図・色合い・雰囲気を重視する。2026-12-31 本人）
+- 色：少し褪せた自然な色。平らな昼の光か、柔らかい朝夕の光
+- ミニマル：要素は 1〜2 つで余白が広く、色が静か。屋外も幅広く取る
+- 外すもの：絵葉書や名所、派手な夕焼け、強い加工、人物が主役、広告だけの写真、白黒、日付入り、廃墟、AI や合成の疑い
+
+## 検索語（Unsplash、横長、1 語 30 件）
+
+審査まで済んだもの：
+
+| テーマ | 語 |
+| --- | --- |
+| `america` 何でもない場所 | empty small town main street film / motel exterior parking lot / intersection power lines small town / old gas station roadside / suburban house street film photography |
+| `japan` 日本の街 | rural japan town street / japan old shop front street / japan residential street film / japan seaside town houses / japan small town evening street |
+| `room` 静かな部屋 | chair by the window light / cup on table window light / curtain soft light empty room / quiet interior film photography / rainy window table |
+| `field` 田園と空 | wheat field farmhouse clouds / rice paddies village / rolling farmland distant village / hay bales farm evening / country road farmhouse overcast |
+| `siberia` シベリアとソ連の団地 | soviet apartment blocks winter / russian village wooden houses snow / panel buildings courtyard winter / lake baikal winter village / russia small town film photography |
+| `rain` 雨と駅 | empty train station platform night / rainy street night reflections quiet / train window rain / small railway station dusk / wet street lamp evening town |
+
+次に集めるもの：
+
+| テーマ | 語 |
+| --- | --- |
+| `dawn` 夜明け前の店と市場 | closed shop front early morning street / empty market stalls street morning / bakery lit window before dawn / corner store storefront portra 400 / fish market harbour early morning |
+| `seaside` 冬の海辺の町 | seaside town winter empty promenade / off season beach kiosk closed / coastal town street parked cars overcast / seaside hotel facade overcast / beach huts winter grey sea |
+| `island` 島と渡し船 | small ferry dock island / ferry deck bench sea film / island village harbour houses / ferry terminal waiting room / fishing boats small island overcast |
+| `port` 工場町と港湾 | industrial town houses factory chimney / harbour industrial street overcast / factory street parked cars film photography / warehouse facade loading dock / harbour warehouses evening quiet |
+| `east` 旧東欧の地方都市 | poland small town street overcast / romania town apartment blocks street / bulgaria small town street / tram stop eastern europe overcast / czech small town houses facade |
+| `pass` 高原と峠の道 | mountain pass road house roadside / roadside cafe mountains parking / highland village road overcast / mountain road guardrail fog / plateau road telephone poles |
+| `public` 誰もいない公共の場所 | empty public swimming pool building / empty waiting room chairs / empty school building courtyard / empty playground apartment overcast / laundromat interior empty |
+| `north` 北の果ての集落 | greenland houses village / iceland small town street houses / faroe islands village houses overcast / norway fishing village winter / longyearbyen houses |
+| `minimal` ミニマル（屋外） | lone house wide empty sky minimal / plain wall single window minimal muted / pier fog minimal calm / lone tree snow field minimal / single street lamp empty sky minimal / empty parking lot sky minimal / bus shelter lonely road / bench facing sea overcast / power lines pale sky minimal / fence in snow minimal / small boat calm water fog / house corner pastel wall sky |
