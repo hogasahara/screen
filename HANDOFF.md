@@ -1,6 +1,6 @@
 # 引き継ぎ書：青の時間（チル写真スクリーンセーバー）
 
-最終更新：2026-12-31（main = `b06b5c0`。厳選アルバムは作業ブランチにあり、main へは未反映）
+最終更新：2026-12-31（厳選アルバム 7 つを main に反映。本人の指示）
 
 - リポジトリ：https://github.com/hogasahara/screen
 - 公開 URL：https://hogasahara.github.io/screen/
