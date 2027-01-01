@@ -183,7 +183,7 @@
     <label><input type="radio" name="source" value="albums"> 厳選アルバム（鍵いらず）</label>
     <div class="sub" id="albumsBox" hidden>
       <div id="albumList"></div>
-      <small id="albumNote">一枚ずつ選んだ Unsplash の写真です。どれも選ばなければ、全部を混ぜて流します。</small>
+      <small id="albumNote">一枚ずつ選んだ写真です（Unsplash と Wikimedia Commons）。どれも選ばなければ、全部を混ぜて流します。</small>
     </div>
     <label><input type="radio" name="source" value="unsplash"> Unsplash（無料の鍵が必要、写真の質が高い）</label>
     <div class="sub" id="unsplashBox" hidden>
@@ -431,7 +431,7 @@
   function isFav(id) { return favorites.some((f) => f.id === id); }
   function favRecord(p) {
     return { id: p.id, source: p.source, theme: p.theme || '', query: p.query || '', tier: p.tierName || '', url: p.url, thumb: p.thumb || '',
-      page: p.page || '', title: p.title || '', credit: p.credit || '', author: p.author || '', savedAt: new Date().toISOString() };
+      page: p.page || '', title: p.title || '', credit: p.credit || '', author: p.author || '', ...(p.trim ? { trim: true } : {}), savedAt: new Date().toISOString() };
   }
   function toggleFav(p) {
     if (!p || p.source === 'local') return false;
@@ -672,10 +672,42 @@
   function albumPhotos() {
     const all = window.AONO_ALBUMS || [], picked = all.filter((a) => state.albums.includes(a.key));
     const w = albumWidth();
-    return (picked.length ? picked : all).flatMap((a) => a.photos.map((p) => ({
+    return (picked.length ? picked : all).flatMap((a) => a.photos.map((p) => p.file ? {   // Commons の写真。幅は Commons の標準の段だけを使う
+      id: p.id, source: 'commons', theme: a.key, tierName: a.name, title: p.title, page: p.page, author: p.name, trim: !!p.trim,
+      credit: [p.name, p.license, p.from, 'Wikimedia Commons'].filter(Boolean).join('　'), url: commonsThumb(p.file, 1920), thumb: commonsThumb(p.file, 500),
+    } : {
       id: p.id, source: 'unsplash', theme: a.key, tierName: a.name, query: p.query, title: p.title, page: p.page, author: p.author,
       credit: p.name + '　Unsplash', url: `${p.raw}&w=${w}&q=82&fm=jpg&fit=max`, thumb: `${p.raw}&w=480&q=60&fm=jpg&fit=max`,
-    })));
+    }));
+  }
+  // file は「a/ab/名前」。名前が 160 バイトを超えると、縮小版の名前は thumbnail.拡張子 になる
+  function commonsThumb(file, w) {
+    const name = file.slice(5), ext = name.split('.').pop();
+    const last = new TextEncoder().encode(name).length > 160 ? `thumbnail.${ext}` : name;
+    return `https://upload.wikimedia.org/wikipedia/commons/thumb/${file.slice(0, 5)}${encodeURIComponent(name)}/${w}px-${encodeURIComponent(last)}`;
+  }
+
+  // 古いスライドの黒い縁を切る。外側 8% の中で、ほぼ全部が黒い行・列のうちいちばん内側までを縁とみなす
+  const trimUrls = [];
+  async function trimBorder(img) {
+    const W = img.naturalWidth, H = img.naturalHeight, w = 480, h = Math.round(w * H / W);
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, w, h);
+    const d = x.getImageData(0, 0, w, h).data;
+    const dark = (px, py) => { const i = (py * w + px) * 4; return d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11 < 42; };
+    const line = (n, at) => { let k = 0; for (let i = 0; i < n; i++) if (at(i)) k++; return k / n > 0.8; };
+    const edge = (size, n, at) => { let e = 0; for (let i = 0; i < size * 0.08; i++) if (line(n, (j) => at(i, j))) e = i + 1; return e; };
+    const l = edge(w, h, (i, j) => dark(i, j)), rr = edge(w, h, (i, j) => dark(w - 1 - i, j));
+    const t = edge(h, w, (i, j) => dark(j, i)), b = edge(h, w, (i, j) => dark(j, h - 1 - i));
+    if (!(l || rr || t || b)) return img;
+    const pad = 3, k = W / w, L = l ? l + pad : 0, T = t ? t + pad : 0, R = rr ? rr + pad : 0, B = b ? b + pad : 0;   // pad：縁のにじみと丸い角のぶん
+    const o = document.createElement('canvas'); o.width = Math.round((w - L - R) * k); o.height = Math.round((h - T - B) * k);
+    o.getContext('2d').drawImage(img, L * k, T * k, o.width, o.height, 0, 0, o.width, o.height);
+    const blob = await new Promise((res) => o.toBlob(res, 'image/jpeg', 0.94));
+    if (!blob) return img;
+    const url = URL.createObjectURL(blob);
+    trimUrls.push(url); if (trimUrls.length > 3) URL.revokeObjectURL(trimUrls.shift());   // 表示中と、消えていく一枚は残す
+    return preload(url);
   }
 
   function updateStatus() {
@@ -824,7 +856,11 @@
     for (let i = 0; i < 4 && !photo; i++) {
       const cand = nextPhoto();
       if (!cand) { if (isApiSource(state.source)) await refill(); continue; }
-      try { loaded = await preload(cand.url, state.rain > 0); photo = cand; } catch (e) { /* 壊れた画像は飛ばす */ }
+      try {
+        loaded = await preload(cand.url, state.rain > 0 || cand.trim);
+        if (cand.trim) { const full = loaded; loaded = await trimBorder(full).catch(() => full); }
+        photo = cand;
+      } catch (e) { /* 壊れた画像は飛ばす */ }
     }
     if (!photo) {
       note.textContent = state.source === 'local' ? '設定から写真を選んでください'
@@ -838,7 +874,7 @@
     note.classList.add('hidden');
     const incoming = slides[1 - current], outgoing = slides[current];
     const img = incoming.querySelector('img');
-    img.src = photo.url;
+    img.src = photo.trim ? loaded.src : photo.url;
     incoming.classList.toggle('motion', state.motion);
     kenBurns(img, state.interval);
     incoming.classList.add('on');
@@ -1165,7 +1201,7 @@
       rainEl.classList.add('on'); document.body.classList.add('raining');
       // いま見せている写真を、テクスチャに使える形で読み直して背景に
       if (currentPhoto) {
-        try { const img = (currentImg && (currentImg.crossOrigin || currentPhoto.url.startsWith('blob:'))) ? currentImg : await preload(currentPhoto.url, true); rainCurImg = null; rainShow(img); }
+        try { const img = (currentImg && (currentImg.crossOrigin || currentImg.src.startsWith('blob:'))) ? currentImg : await preload(currentPhoto.url, true); rainCurImg = null; rainShow(img); }
         catch (e) {}
       }
     } else {
