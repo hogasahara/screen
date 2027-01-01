@@ -74,6 +74,13 @@ URL の `ixid` は Unsplash が付ける印で、鍵ではありません。取�
 | `funfair` 季節外れの遊園地 | closed amusement park winter / empty fairground / ferris wheel fog / carousel closed / empty amusement park / seaside fairground overcast |
 | `rooftop` 屋根と屋上 | rooftop laundry / rooftop water tank / rooftops overcast city / rooftop antenna sky / rooftop parking empty |
 | `snowmin` ミニマル：雪 | snow field minimal house / snow fence minimal / lone tree snow field / snow covered car minimal / snowy road minimal / hokkaido snow minimal |
+| `laundromat` コインランドリー | laundromat exterior / laundromat empty / coin laundry night / laundromat window / launderette street |
+| `barber` 床屋と小さな店 | barber shop exterior / barber pole street / old hair salon storefront / small shop front closed / hardware store front |
+| `trainwin` 車窓の景色 | train window view countryside / train window rain / bus window view / view from train snow / train window fields |
+| `hongkong` 香港とマカオ | hong kong old building / hong kong public housing / hong kong side street / macau street / hong kong tram street |
+| `portugal` ポルトガルの町 | portugal village street / lisbon side street / porto houses street / alentejo town / portugal tiles house |
+| `minfog` ミニマル：霧と一軒家 | minimal fog field / minimal desert road / minimal sand dune / minimal lone house / minimal power line sky |
+| `minsand` ミニマル：砂漠と道 | （`minfog` と同じ検索の結果から分けた） |
 
 次に試す語（まだ集めていないもの）：
 
@@ -99,6 +106,8 @@ URL の `ixid` は Unsplash が付ける印で、鍵ではありません。取�
 
 `stairs` から `snowmin` までの 8 テーマは 2027-01-01 の 4 回目の追加（225 枚）。0 件の語はなく、少なかったのは lyon residential street（2 件）と 坂道（6 件）。`funfair` は冬と秋と曇りの日が混ざるので、名前を「季節外れの遊園地」にした。`stairs` からは平らな路地を、`cinema` からは空を描き替えた写真と閉業した普通の店を外した。
 写っているものだけで国を断定できない写真は、`GET /photos/:id` の `location` で確かめられる（1 枚につき 1 回、毎時 50 回の枠に入る。空のことも多い）。
+
+`laundromat` から `minsand` までの 7 テーマは 2027-01-01 の 5 回目の追加（222 枚）。同じ日に、場所を確かめられた 8 枚を `alps` に 1 枚、`france` に 5 枚、`korea` に 2 枚足した。0 件の語はなく、少なかったのは hardware store front（1 件）、alentejo town（3 件）、laundromat window（5 件）。`hongkong` からは夜のネオンと人の多い通りを、`portugal` からはポルトのリベイラ地区の絵葉書ふうの写真を、`minfog` からは CG の家と強い夕焼けを外した。
 
 ## DOCUMERICA（1970年代のアメリカ、米国環境保護庁の記録写真）
 
