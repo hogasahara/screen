@@ -89,6 +89,15 @@ URL の `ixid` は Unsplash が付ける印で、鍵ではありません。取�
 | `turkey` トルコの町 | turkey village street, istanbul side street, anatolia town, turkey old houses street, cappadocia village road, istanbul old neighborhood, izmir street, turkey small town |
 | `mingreen` ミニマル：丘と一本の木 | minimal green field tree, minimal hill sky, minimal lake pier, minimal sky cloud rooftop, minimal beach umbrella |
 | `minpier` ミニマル：桟橋とパラソル | （`mingreen` と同じ検索の結果から分けた） |
+| `phonebooth` 公衆電話と自動販売機、郵便受け | phone booth street, mailbox rural road, vending machine street night, park bench empty, bus shelter empty |
+| `factory` 工場とサイロ、給水塔 | factory exterior blue sky, grain silo, industrial building minimal, water tower town, warehouse facade |
+| `outback` オーストラリアの道 | australian country town, outback road, australia suburban house, new zealand small town, tasmania town（町の写真は `oz` に足した） |
+| `classroom` 教室と図書室 | empty classroom, school hallway empty, library interior empty, waiting room empty, hotel corridor |
+| `hallway` 廊下と待合室 | （`classroom` と同じ検索の結果から分けた） |
+| `balkans` バルカンの町 | croatia village street, serbia town street, albania town street, bosnia town street, romania village street, bulgaria town street, belgrade street, sarajevo neighborhood, bucharest street, zagreb street, montenegro village |
+| `mexico` メキシコの町 | mexico town street, mexico colorful house facade, oaxaca street, mexico roadside, guanajuato alley |
+| `minsign` ミニマル：標識と街灯 | minimal road sign sky, minimal street lamp sky, minimal building blue sky, minimal boat sea |
+| `minroof` ミニマル：建物の角と空 | （`minsign` と `factory` の検索の結果から分けた） |
 
 次に試す語（まだ集めていないもの）：
 
@@ -118,6 +127,8 @@ URL の `ixid` は Unsplash が付ける印で、鍵ではありません。取�
 `laundromat` から `minsand` までの 7 テーマは 2027-01-01 の 5 回目の追加（222 枚）。同じ日に、場所を確かめられた 8 枚を `alps` に 1 枚、`france` に 5 枚、`korea` に 2 枚足した。0 件の語はなく、少なかったのは hardware store front（1 件）、alentejo town（3 件）、laundromat window（5 件）。`hongkong` からは夜のネオンと人の多い通りを、`portugal` からはポルトのリベイラ地区の絵葉書ふうの写真を、`minfog` からは CG の家と強い夕焼けを外した。
 
 `konbini` から `minpier` までの 8 テーマは 2027-01-01 の 6 回目の追加（240 枚）。0 件の語は crete village alley と cappadocia village road。`bakery` からは土産物の売店と人が大きく写る店を、`netherlands` からは場所の裏付けがないベルギーの路地と派手な青空の並木を、`greece` からは日付入りの 1 枚と観光客が目立つ写真を、`turkey` からは色の加工が強い写真を外した。`parking` の CG らしい 2 枚、`mingreen` の CG らしい 1 枚と白黒・強い夕焼けも外してある。看板の「MARKFT」（`bakery`）は撮影者が題名で触れている実物の誤字で、合成ではない。
+
+`phonebooth` から `minroof` までの 9 テーマは 2027-01-01 の 7 回目の追加（267 枚）。同じ回に `busstop` へ 10 枚、`oz` へ 12 枚を足した。題名だけでは国が分からない 30 枚余りは `GET /photos/:id` の撮影地とタグで確かめ、違う国だったものはない。`mexico` からはニューメキシコ州（米国）の写真と場所の裏付けがない壁の写真を、`factory` からは廃墟・白黒・夕焼けを、`minroof` からは空を差し替えたように見える 2 枚を外した。公園のベンチ（22 枚）と、海に浮かぶ小舟（21 枚）は数が足りないので、この回では見送った。
 
 ## DOCUMERICA（1970年代のアメリカ、米国環境保護庁の記録写真）
 
