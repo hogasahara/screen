@@ -43,6 +43,13 @@ URL の `ixid` は Unsplash が付ける印で、鍵ではありません。取�
 | `med` 季節外れの南ヨーロッパ | greek village off season empty street / closed shutters mediterranean town / empty square italian village afternoon / southern italy small town street car / portugal village white wall street / spain empty town street siesta / closed beach bar winter / Puglia empty street / Sicily village parked car / Crete village street cars / Croatia coastal town winter street |
 | `wall` ミニマル：壁と影 | shadow on wall minimal architecture / white wall single window shadow / staircase shadow wall minimal outdoor / pastel wall door sunlight minimal / diagonal light wall minimal / concrete wall tree shadow |
 | `horizon` ミニマル：海と水平線 | calm sea horizon minimal / pier sea fog minimal / buoy calm sea minimal / distant ship horizon minimal / swimming ladder sea minimal / breakwater sea overcast minimal |
+| `motel` 道ばたのモーテルと食堂 | motel exterior empty parking lot / motel sign daytime roadside / roadside diner exterior daytime / motel doors row film photography / drive-in restaurant exterior daytime / roadside motel overcast |
+| `petrol` ガソリンスタンド | old gas station small town daytime / petrol station europe overcast / gas station film photography daytime / gas station rural japan / gas pumps vintage storefront / petrol station countryside empty |
+| `shotengai` 商店街と個人商店 | 商店街 / shotengai shopping street japan / japanese small shop storefront daytime / barber shop japan exterior / kissaten coffee shop exterior japan / japan closed shutters shopping street |
+| `yukiguni` 雪国の町 | japan snow village street / hokkaido winter town street / otaru winter street houses / snow covered houses japan / aomori winter / japan snowy road rural |
+| `lake` 湖と貸しボート | rowing boats lake dock overcast / swan boat lake empty / lakeside village foggy / boat house lake calm / wooden pier lake fog morning / lakeside hotel off season |
+| `court` 誰もいない校庭とコート | empty basketball court outdoor / empty football pitch overcast / empty tennis court / baseball field empty / school playground empty daytime / empty outdoor swimming pool |
+| `oz` オーストラリアとニュージーランドの町 | australia country town main street / outback pub australia / new zealand small town street / weatherboard house australia / australian corner shop milk bar / new zealand rural house road |
 
 次に試す語（まだ集めていないもの）：
 
@@ -64,5 +71,7 @@ URL の `ixid` は Unsplash が付ける印で、鍵ではありません。取�
 
 - `candidates-documerica.json`：最初の候補 26 枚。公文書館の目録と照合し、使用制限は 26 枚とも Unrestricted、撮影者は 25 枚が一致（556984 はどちらも不明）
 - アルバム `documerica` に入れたのは 22 枚。保留は 554483（補正した人の名が著作権者として画像に残る）、553097・552526・551584（色かぶりが強い）。実物での表示は未確認
-- `documerica-leads.json`：次の 8 テーマの手がかり。公文書館の目録（AWS の公開データ `nara-national-archives-catalog`、record group 412）の全 15,981 件から、題名と撮影地だけで機械的に拾ったもの。写真は見ていないので外れも多く、Commons に無いものもありうる
+- 8 テーマの候補 177 枚（ブランチ `claude/candidates-documerica-8` の `albums/candidates-documerica-8.json`）も目録と照合した。177 枚とも目録にあり、使用制限・閲覧制限は Unrestricted、撮影者も一致
+- そのうち 166 枚を 8 アルバム（`dmainstreet`・`dgas`・`dhouses`・`dplains`・`ddesert`・`dmodern`・`dfogsnow`・`dhawaii`）に入れた。保留は、色かぶりが強めの 557155・552454・555405・552508・544017・546480・547153・543384、四隅が白い 549157、テーマから外れる 545879・542568。実物での表示は未確認
+- `documerica-leads.json`：上の 8 テーマを探すのに使った手がかり。公文書館の目録（AWS の公開データ `nara-national-archives-catalog`、record group 412）の全 15,981 件から、題名と撮影地だけで機械的に拾ったもの。写真は見ていないので外れも多く、Commons に無いものもありうる
 - `albums.js` の `file` は `a/ab/名前`（`a/ab` は、空白を `_` にした名前の MD5 の先頭）
