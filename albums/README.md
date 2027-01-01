@@ -51,6 +51,14 @@ URL の `ixid` は Unsplash が付ける印で、鍵ではありません。取�
 | `lake` 湖と貸しボート | rowing boats lake dock overcast / swan boat lake empty / lakeside village foggy / boat house lake calm / wooden pier lake fog morning / lakeside hotel off season |
 | `court` 誰もいない校庭とコート | empty basketball court outdoor / empty football pitch overcast / empty tennis court / baseball field empty / school playground empty daytime / empty outdoor swimming pool |
 | `oz` オーストラリアとニュージーランドの町 | australia country town main street / outback pub australia / new zealand small town street / weatherboard house australia / australian corner shop milk bar / new zealand rural house road |
+| `busstop` バス停 | bus stop shelter rural empty / bus stop bench daytime overcast / bus shelter concrete roadside / bus stop japan rural / バス停 / bus stop small town film photography |
+| `prairie` 穀物倉庫と給水塔 | grain elevator small town / prairie town street canada / saskatchewan grain elevator / barn silo overcast road / midwest farm house road / water tower small town |
+| `nordic` 北欧の港町 | swedish village red houses harbour overcast / norwegian harbour boathouses / danish fishing village houses / summer cottage sweden exterior / finnish small town street / boathouse archipelago sweden |
+| `caucasus` コーカサスと中央アジアの町 | georgia country small town street caucasus / armenia town street apartment / kazakhstan town street / mongolia small town houses / tbilisi courtyard balcony / uzbekistan street parked car |
+| `steppe` 草原 | （`caucasus` と同じ検索から、ゲルや草原の写真を分けた） |
+| `southam` 南米の南の町 | patagonia small town street houses / ushuaia street houses / chile small town street parked car / uruguay town street old car / argentina rural town street / valparaiso corrugated houses street |
+| `taiwan` 台湾の路地 | taiwan small town street / taipei old apartment building street / taiwan scooter residential alley / taiwan rural train station / keelung houses harbor / taiwan old shop front / taiwan old house street / taipei apartment alley / tainan street / taiwan rural town street / keelung street / hualien street |
+| `lighthouse` 灯台 | lighthouse keeper house overcast / small lighthouse pier overcast / lighthouse harbour fog minimal / lighthouse iceland road / red white lighthouse empty road / lighthouse japan coast |
 
 次に試す語（まだ集めていないもの）：
 
@@ -65,6 +73,9 @@ URL の `ixid` は Unsplash が付ける印で、鍵ではありません。取�
 `med` は「季節外れの地中海」として集めたが、残った写真の多くがポルトガルやカナリア諸島（大西洋側）だったので、名前を「南ヨーロッパ」にした。`celtic` からは、南イングランド・ウェールズ・マン島・フェロー諸島らしい写真を外した。
 
 `local`・`danchi`・`night`・`celtic`・`med` は 2027-01-01 に 2 回目の検索で足した（計 77 枚）。結果が 0 件だった語：ニュータウン / Takashimadaira / Tama New Town / Ireland village main street / Irish petrol station / rural bus shelter Scotland / Hebrides house road / pebbledash houses Scotland / Connemara road house / 無人駅 / 待合室 駅 / Kominato Railway / ローカル線 / Sardinia village street。
+
+`busstop` から下の 8 テーマは 2027-01-01 の追加（202 枚）。結果が 0〜3 件だった語：bus stop japan rural / バス停 / danish fishing village houses / finnish small town street / latvia wooden house street / riga wooden houses street / estonia small town street / tallinn kalamaja street / kazakhstan town street / tbilisi courtyard balcony / patagonia small town street houses / chile small town street parked car / prairie town street canada / midwest farm house road / barn silo overcast road / taipei apartment alley / hualien street。長い語ほど 0 件になりやすいので、地名は「地名＋1 語」にする。
+`baltic`（バルト三国）も集めたが、ドイツやポーランドの海岸が多く、使える写真が足りないので見送った。`nordic` からは、カナダ（ルーネンバーグなど）の写真を外した。
 
 ## DOCUMERICA（1970年代のアメリカ、米国環境保護庁の記録写真）
 
