@@ -79,6 +79,8 @@ URL の `ixid` は Unsplash が付ける印で、鍵ではありません。取�
 `amusement arcade closed`、`osiedle blok parking` は店内や地下駐車場ばかりで、使える写真がほとんど出なかった。
 `med` は「季節外れの地中海」として集めたが、残った写真の多くがポルトガルやカナリア諸島（大西洋側）だったので、名前を「南ヨーロッパ」にした。`celtic` からは、南イングランド・ウェールズ・マン島・フェロー諸島らしい写真を外した。
 
+本人の指示で外した写真（集め直すときに戻さない）：`local` の `utS87DynQsjk`・`uHX6N0By_Llw`（日本の駅ではない）。「unmanned station platform countryside」のように国の入らない語は海外の写真を混ぜるので、日本のアルバムでは japan や日本語を付け、写っているものでも日本か確かめる。
+
 `local`・`danchi`・`night`・`celtic`・`med` は 2027-01-01 に 2 回目の検索で足した（計 77 枚）。結果が 0 件だった語：ニュータウン / Takashimadaira / Tama New Town / Ireland village main street / Irish petrol station / rural bus shelter Scotland / Hebrides house road / pebbledash houses Scotland / Connemara road house / 無人駅 / 待合室 駅 / Kominato Railway / ローカル線 / Sardinia village street。
 
 `busstop` から下の 8 テーマは 2027-01-01 の追加（202 枚）。結果が 0〜3 件だった語：bus stop japan rural / バス停 / danish fishing village houses / finnish small town street / latvia wooden house street / riga wooden houses street / estonia small town street / tallinn kalamaja street / kazakhstan town street / tbilisi courtyard balcony / patagonia small town street houses / chile small town street parked car / prairie town street canada / midwest farm house road / barn silo overcast road / taipei apartment alley / hualien street。長い語ほど 0 件になりやすいので、地名は「地名＋1 語」にする。
