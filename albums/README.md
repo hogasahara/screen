@@ -79,7 +79,7 @@ URL の `ixid` は Unsplash が付ける印で、鍵ではありません。取�
 `amusement arcade closed`、`osiedle blok parking` は店内や地下駐車場ばかりで、使える写真がほとんど出なかった。
 `med` は「季節外れの地中海」として集めたが、残った写真の多くがポルトガルやカナリア諸島（大西洋側）だったので、名前を「南ヨーロッパ」にした。`celtic` からは、南イングランド・ウェールズ・マン島・フェロー諸島らしい写真を外した。
 
-本人の指示で外した写真（集め直すときに戻さない）：`local` の `utS87DynQsjk`・`uHX6N0By_Llw`（日本の駅ではない）。「unmanned station platform countryside」のように国の入らない語は海外の写真を混ぜるので、日本のアルバムでは japan や日本語を付け、写っているものでも日本か確かめる。
+本人の指示で外した写真（集め直すときに戻さない）：`local` の `utS87DynQsjk`・`uHX6N0By_Llw`・`uHMHiadFfMXs`・`uj8W2oKHjzeo`・`uhvMzFf0XuOU`・`ujKRf8hgecqo`（日本の駅に見えない）。「unmanned station platform countryside」のように国の入らない語は海外の写真を混ぜるので、日本のアルバムでは japan や日本語を付け、写っているものでも日本か確かめる。
 
 `local`・`danchi`・`night`・`celtic`・`med` は 2027-01-01 に 2 回目の検索で足した（計 77 枚）。結果が 0 件だった語：ニュータウン / Takashimadaira / Tama New Town / Ireland village main street / Irish petrol station / rural bus shelter Scotland / Hebrides house road / pebbledash houses Scotland / Connemara road house / 無人駅 / 待合室 駅 / Kominato Railway / ローカル線 / Sardinia village street。
 
