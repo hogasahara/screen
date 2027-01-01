@@ -66,6 +66,14 @@ URL の `ixid` は Unsplash が付ける印で、鍵ではありません。取�
 | `baltic` バルト三国の町 | estonia small town street / latvia wooden house street / lithuania town apartment blocks / riga wooden houses street / tallinn kalamaja street / baltic seaside town off season / riga street / vilnius street / kaunas street / tallinn wooden house / estonia village / latvia town |
 | `ukhouse` イギリスの住宅街 | terraced houses street england / british suburban street / english seaside terrace / council estate uk / corner shop england / brick houses street overcast uk |
 | `canal` 運河の町 | canal town houses quiet / narrowboat canal overcast / dutch canal village / canal lock house / canal towpath morning / small canal street parked bikes |
+| `stairs` 坂と階段 | hill town stairs houses / steep street houses / stairway alley japan / sloping street parked cars / 坂道 / concrete stairs residential |
+| `korea` 韓国の路地 | seoul alley houses / busan hillside houses / korea old street shop / korea small town / incheon street / jeonju street |
+| `france` フランスの地方都市 | france village street / french small town / normandy town street / brittany houses / france cafe closed / lyon residential street |
+| `alps` アルプスの村 | swiss village road / austria village houses / alpine valley farmhouse / south tyrol village / mountain village overcast / slovenia village |
+| `cinema` 古い映画館 | old movie theater facade / small town theater marquee / closed cinema building / vintage cinema sign / drive in theater |
+| `funfair` 季節外れの遊園地 | closed amusement park winter / empty fairground / ferris wheel fog / carousel closed / empty amusement park / seaside fairground overcast |
+| `rooftop` 屋根と屋上 | rooftop laundry / rooftop water tank / rooftops overcast city / rooftop antenna sky / rooftop parking empty |
+| `snowmin` ミニマル：雪 | snow field minimal house / snow fence minimal / lone tree snow field / snow covered car minimal / snowy road minimal / hokkaido snow minimal |
 
 次に試す語（まだ集めていないもの）：
 
@@ -88,6 +96,9 @@ URL の `ixid` は Unsplash が付ける印で、鍵ではありません。取�
 
 `desert` から `canal` までの 7 テーマと `steppe` の追加は 2027-01-01 の 3 回目（200 枚）。結果が 0〜5 件だった語：setouchi town / kyrgyzstan yurt pasture / new mexico adobe house street（ここまで 0 件）/ okinawa house / onomichi street / japan island village street / english seaside terrace / council estate uk / inner mongolia grassland house / mojave desert house / kazakhstan steppe。
 `okinawa` は、福岡らしい街の写真や首里城などの名所、水族館を外したので 19 枚にとどまった。`ukhouse` からは、カナダの住宅街と土産物店、廃墟を外した。
+
+`stairs` から `snowmin` までの 8 テーマは 2027-01-01 の 4 回目の追加（225 枚）。0 件の語はなく、少なかったのは lyon residential street（2 件）と 坂道（6 件）。`funfair` は冬と秋と曇りの日が混ざるので、名前を「季節外れの遊園地」にした。`stairs` からは平らな路地を、`cinema` からは空を描き替えた写真と閉業した普通の店を外した。
+写っているものだけで国を断定できない写真は、`GET /photos/:id` の `location` で確かめられる（1 枚につき 1 回、毎時 50 回の枠に入る。空のことも多い）。
 
 ## DOCUMERICA（1970年代のアメリカ、米国環境保護庁の記録写真）
 
