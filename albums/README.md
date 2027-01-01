@@ -1,6 +1,6 @@
 # 厳選アルバム
 
-`albums.js` は、設定の「厳選アルバム」で流す写真の一覧です。写真は Unsplash から直接表示します。
+`albums.js` は、設定の「厳選アルバム」で流す写真の一覧です。写真は Unsplash と Wikimedia Commons から直接表示します。
 ここに置くのは所在（URL）、撮影者、写真のページ、当たった検索語だけで、写真のファイルも鍵も入れません。
 URL の `ixid` は Unsplash が付ける印で、鍵ではありません。取り除かずに残します。
 
@@ -46,3 +46,12 @@ URL の `ixid` は Unsplash が付ける印で、鍵ではありません。取�
 | `minimal` | garage door wall shadow / rural train platform fog / lifeguard chair fog / lone petrol station dusk / mailbox snow road / Hokkaido shed snow |
 
 `amusement arcade closed`、`osiedle blok parking` は店内や地下駐車場ばかりで、使える写真がほとんど出なかった。
+
+## DOCUMERICA（1970年代のアメリカ、米国環境保護庁の記録写真）
+
+クラウドからは Commons が 429 を返すが、本人の PC の Chrome からは普通に見られた（2027-01-01）。候補は Chrome を使う別セッションが目で選び、組み込みは `index.html` を持つセッションで行う。
+
+- `candidates-documerica.json`：最初の候補 26 枚。公文書館の目録と照合し、使用制限は 26 枚とも Unrestricted、撮影者は 25 枚が一致（556984 はどちらも不明）
+- アルバム `documerica` に入れたのは 22 枚。保留は 554483（補正した人の名が著作権者として画像に残る）、553097・552526・551584（色かぶりが強い）。実物での表示は未確認
+- `documerica-leads.json`：次の 8 テーマの手がかり。公文書館の目録（AWS の公開データ `nara-national-archives-catalog`、record group 412）の全 15,981 件から、題名と撮影地だけで機械的に拾ったもの。写真は見ていないので外れも多く、Commons に無いものもありうる
+- `albums.js` の `file` は `a/ab/名前`（`a/ab` は、空白を `_` にした名前の MD5 の先頭）
