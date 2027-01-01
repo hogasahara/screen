@@ -81,6 +81,14 @@ URL の `ixid` は Unsplash が付ける印で、鍵ではありません。取�
 | `portugal` ポルトガルの町 | portugal village street / lisbon side street / porto houses street / alentejo town / portugal tiles house |
 | `minfog` ミニマル：霧と一軒家 | minimal fog field / minimal desert road / minimal sand dune / minimal lone house / minimal power line sky |
 | `minsand` ミニマル：砂漠と道 | （`minfog` と同じ検索の結果から分けた） |
+| `konbini` 夜のコンビニ | （`bakery` と同じ検索の結果から分けた） |
+| `bakery` 食料品店と新聞スタンド | bakery storefront, small grocery store exterior, corner shop night, newsstand street, fruit shop front |
+| `parking` 駐車場 | empty parking lot, parking garage interior, parking lot night lamp, shopping mall parking empty, rooftop parking |
+| `netherlands` オランダとベルギー | dutch village street, netherlands residential street, belgium town street, dutch polder road, belgium coast town |
+| `greece` ギリシャの町 | greek village street, greece town winter, crete village alley, athens residential street, greek island harbour off season, crete village, greek town street |
+| `turkey` トルコの町 | turkey village street, istanbul side street, anatolia town, turkey old houses street, cappadocia village road, istanbul old neighborhood, izmir street, turkey small town |
+| `mingreen` ミニマル：丘と一本の木 | minimal green field tree, minimal hill sky, minimal lake pier, minimal sky cloud rooftop, minimal beach umbrella |
+| `minpier` ミニマル：桟橋とパラソル | （`mingreen` と同じ検索の結果から分けた） |
 
 次に試す語（まだ集めていないもの）：
 
@@ -108,6 +116,8 @@ URL の `ixid` は Unsplash が付ける印で、鍵ではありません。取�
 写っているものだけで国を断定できない写真は、`GET /photos/:id` の `location` で確かめられる（1 枚につき 1 回、毎時 50 回の枠に入る。空のことも多い）。
 
 `laundromat` から `minsand` までの 7 テーマは 2027-01-01 の 5 回目の追加（222 枚）。同じ日に、場所を確かめられた 8 枚を `alps` に 1 枚、`france` に 5 枚、`korea` に 2 枚足した。0 件の語はなく、少なかったのは hardware store front（1 件）、alentejo town（3 件）、laundromat window（5 件）。`hongkong` からは夜のネオンと人の多い通りを、`portugal` からはポルトのリベイラ地区の絵葉書ふうの写真を、`minfog` からは CG の家と強い夕焼けを外した。
+
+`konbini` から `minpier` までの 8 テーマは 2027-01-01 の 6 回目の追加（240 枚）。0 件の語は crete village alley と cappadocia village road。`bakery` からは土産物の売店と人が大きく写る店を、`netherlands` からは場所の裏付けがないベルギーの路地と派手な青空の並木を、`greece` からは日付入りの 1 枚と観光客が目立つ写真を、`turkey` からは色の加工が強い写真を外した。`parking` の CG らしい 2 枚、`mingreen` の CG らしい 1 枚と白黒・強い夕焼けも外してある。看板の「MARKFT」（`bakery`）は撮影者が題名で触れている実物の誤字で、合成ではない。
 
 ## DOCUMERICA（1970年代のアメリカ、米国環境保護庁の記録写真）
 
