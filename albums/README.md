@@ -98,6 +98,17 @@ URL の `ixid` は Unsplash が付ける印で、鍵ではありません。取�
 | `mexico` メキシコの町 | mexico town street, mexico colorful house facade, oaxaca street, mexico roadside, guanajuato alley |
 | `minsign` ミニマル：標識と街灯 | minimal road sign sky, minimal street lamp sky, minimal building blue sky, minimal boat sea |
 | `minroof` ミニマル：建物の角と空 | （`minsign` と `factory` の検索の結果から分けた） |
+| `bench` ベンチのある場所 | empty park bench fog, park bench autumn leaves empty, bench overlooking sea |
+| `playground` 誰もいない遊び場 | empty playground, playground winter |
+| `diner` 喫茶店と食堂 | diner interior empty, old cafe storefront, kissaten japan coffee shop, coffee shop window evening |
+| `terrace` カフェのテラスと椅子 | cafe chairs outside empty（ほかは `diner` の検索の結果から分けた） |
+| `church` 小さな教会 | small white church field, wooden church village, roadside chapel, country church overcast |
+| `airport` 空港と飛行場 | small airport terminal empty, airplane parked overcast, airport window empty seats, airfield hangar |
+| `pool` プール | empty swimming pool outdoor, public pool minimal, motel pool, lido swimming pool, diving board pool |
+| `vietnam` ベトナムとタイの町 | vietnam street alley, hanoi old houses street, thailand small town street, bangkok shophouse street, saigon apartment building |
+| `germany` ドイツの町 | german small town street, berlin apartment building street, germany village road, leipzig street, germany residential houses overcast |
+| `minboat` ミニマル：小舟 | lone boat calm sea minimal, small fishing boat fog minimal, sailboat horizon minimal |
+| `minsail` ミニマル：帆とヨット | （`minboat` の検索の結果から分けた） |
 
 次に試す語（まだ集めていないもの）：
 
@@ -129,6 +140,8 @@ URL の `ixid` は Unsplash が付ける印で、鍵ではありません。取�
 `konbini` から `minpier` までの 8 テーマは 2027-01-01 の 6 回目の追加（240 枚）。0 件の語は crete village alley と cappadocia village road。`bakery` からは土産物の売店と人が大きく写る店を、`netherlands` からは場所の裏付けがないベルギーの路地と派手な青空の並木を、`greece` からは日付入りの 1 枚と観光客が目立つ写真を、`turkey` からは色の加工が強い写真を外した。`parking` の CG らしい 2 枚、`mingreen` の CG らしい 1 枚と白黒・強い夕焼けも外してある。看板の「MARKFT」（`bakery`）は撮影者が題名で触れている実物の誤字で、合成ではない。
 
 `phonebooth` から `minroof` までの 9 テーマは 2027-01-01 の 7 回目の追加（267 枚）。同じ回に `busstop` へ 10 枚、`oz` へ 12 枚を足した。題名だけでは国が分からない 30 枚余りは `GET /photos/:id` の撮影地とタグで確かめ、違う国だったものはない。`mexico` からはニューメキシコ州（米国）の写真と場所の裏付けがない壁の写真を、`factory` からは廃墟・白黒・夕焼けを、`minroof` からは空を差し替えたように見える 2 枚を外した。公園のベンチ（22 枚）と、海に浮かぶ小舟（21 枚）は数が足りないので、この回では見送った。
+
+`bench` から `minsail` までの 11 テーマは 2027-01-01 の 8 回目の追加（336 枚）。前の回に見送ったベンチと小舟は、検索を足して数がそろった。`vietnam` と `germany` は、看板や旗、市電の行き先など写っているもの、題名、`GET /photos/:id` の撮影地やタグのどれかで国の見当がつくものだけを残し、手がかりのない写真は雰囲気がよくても外した。`germany` からはスイスの町が 1 枚見つかり、外した。`church` からは強い加工と白黒に近いもの、`pool` からは廃墟に近いものと別荘の広告のような写真を外した。テーマ集めは、この回でいったん休止。
 
 ## DOCUMERICA（1970年代のアメリカ、米国環境保護庁の記録写真）
 
