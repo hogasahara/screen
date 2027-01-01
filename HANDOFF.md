@@ -1,6 +1,6 @@
 # 引き継ぎ書：青の時間（チル写真スクリーンセーバー）
 
-最終更新：2027-01-01（厳選アルバム 25 個 659 枚とキャプションのアルバム名表示を main に反映。「1970年代のアメリカ」22 枚は実物の写真での表示が未確認。DOCUMERICA の 8 テーマは、本人の PC の Chrome を使う別セッションが `claude/candidates-documerica-8` に候補を集めている途中）
+最終更新：2027-01-01（厳選アルバム 25 個 736 枚。うち 5 アルバムに足した 77 枚は作業ブランチだけにあり、main（公開ページ）は 659 枚のまま。「1970年代のアメリカ」22 枚は実物の写真での表示が未確認。DOCUMERICA の 8 テーマは、本人の PC の Chrome を使う別セッションが `claude/candidates-documerica-8` に候補を集めている途中）
 
 - リポジトリ：https://github.com/hogasahara/screen
 - 公開 URL：https://hogasahara.github.io/screen/

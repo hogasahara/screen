@@ -35,12 +35,12 @@ URL の `ixid` は Unsplash が付ける印で、鍵ではありません。取�
 | `public` 誰もいない公共の場所 | empty public swimming pool building / empty waiting room chairs / empty school building courtyard / empty playground apartment overcast / laundromat interior empty |
 | `north` 北の果ての集落 | greenland houses village / iceland small town street houses / faroe islands village houses overcast / norway fishing village winter / longyearbyen houses / Nuuk apartment block / Sisimiut street / Iceland petrol station / Isafjordur street / Torshavn residential street / Vardo Norway street / Kirkenes street / Barentsburg building |
 | `minimal` ミニマル（屋外） | lone house wide empty sky minimal / plain wall single window minimal muted / pier fog minimal calm / lone tree snow field minimal / single street lamp empty sky minimal / empty parking lot sky minimal / bus shelter lonely road / bench facing sea overcast / power lines pale sky minimal / fence in snow minimal / small boat calm water fog / house corner pastel wall sky |
-| `local` 無人駅とローカル線 | rural train station japan / unmanned station platform countryside / small railway station bench empty / railway tracks rice field japan / local train countryside station film / railroad crossing rural town |
-| `danchi` 日本の団地と郊外 | japanese apartment complex danchi / water tower apartment japan / japan suburb apartment building balcony / bicycle parking apartment japan / japan residential park playground empty / tokyo suburb housing overcast film |
-| `night` 夜の住宅街 | quiet residential street night lamp / vending machine night street japan / house window light night street / suburban house at night lights / parked car street light night film / alley night lamp quiet |
+| `local` 無人駅とローカル線 | rural train station japan / unmanned station platform countryside / small railway station bench empty / railway tracks rice field japan / local train countryside station film / railroad crossing rural town / 踏切 田舎 / Hokkaido station / 木造駅舎 |
+| `danchi` 日本の団地と郊外 | japanese apartment complex danchi / water tower apartment japan / japan suburb apartment building balcony / bicycle parking apartment japan / japan residential park playground empty / tokyo suburb housing overcast film / 団地 / 公団住宅 / 団地 公園 / Japan housing complex / Japan residential street / apartment stairwell japan exterior / japan playground slide apartment |
+| `night` 夜の住宅街 | quiet residential street night lamp / vending machine night street japan / house window light night street / suburban house at night lights / parked car street light night film / alley night lamp quiet / house at night porch light / blue hour neighborhood street / corner store night empty / apartment building night windows |
 | `cars` 停まっている車 | old car parked wall / car covered in snow street / vintage car parked in front of house / empty parking lot single car / parked car overcast film photography / classic car garage door sunlight |
-| `celtic` アイルランドとスコットランドの田舎道 | ireland country road stone wall / scotland white cottage road / irish village street overcast / scottish highlands bus stop / rural ireland petrol station shop / isle of skye house road overcast |
-| `med` 季節外れの南ヨーロッパ | greek village off season empty street / closed shutters mediterranean town / empty square italian village afternoon / southern italy small town street car / portugal village white wall street / spain empty town street siesta |
+| `celtic` アイルランドとスコットランドの田舎道 | ireland country road stone wall / scotland white cottage road / irish village street overcast / scottish highlands bus stop / rural ireland petrol station shop / isle of skye house road overcast / Scottish village shop / Donegal bungalow |
+| `med` 季節外れの南ヨーロッパ | greek village off season empty street / closed shutters mediterranean town / empty square italian village afternoon / southern italy small town street car / portugal village white wall street / spain empty town street siesta / closed beach bar winter / Puglia empty street / Sicily village parked car / Crete village street cars / Croatia coastal town winter street |
 | `wall` ミニマル：壁と影 | shadow on wall minimal architecture / white wall single window shadow / staircase shadow wall minimal outdoor / pastel wall door sunlight minimal / diagonal light wall minimal / concrete wall tree shadow |
 | `horizon` ミニマル：海と水平線 | calm sea horizon minimal / pier sea fog minimal / buoy calm sea minimal / distant ship horizon minimal / swimming ladder sea minimal / breakwater sea overcast minimal |
 
@@ -52,14 +52,11 @@ URL の `ixid` は Unsplash が付ける印で、鍵ではありません。取�
 | `port` | mill town street / grain elevator main street / fishing harbour sheds / port town side street / truck yard overcast |
 | `public` | laundromat exterior / motel swimming pool / bus station waiting room / school gymnasium empty / empty tennis court |
 | `minimal` | garage door wall shadow / rural train platform fog / lifeguard chair fog / lone petrol station dusk / mailbox snow road / Hokkaido shed snow |
-| `danchi` | 団地 / 公団住宅 / 給水塔 / 団地 公園 / ニュータウン / Japan housing complex / Takashimadaira / Senri New Town |
-| `celtic` | Ireland village main street / Irish petrol station / rural bus shelter Scotland / Hebrides house road / Donegal bungalow / Shetland bus stop |
-| `night` | house at night porch light / Japan residential street night / blue hour neighborhood / corner store night empty |
-| `local` | 無人駅 / 待合室 駅 / 踏切 田舎 / Hokkaido station / Kominato Railway |
-| `med` | closed beach bar winter / lungomare inverno / Puglia empty street / Sicily village parked car / Greek kiosk |
 
 `amusement arcade closed`、`osiedle blok parking` は店内や地下駐車場ばかりで、使える写真がほとんど出なかった。
 `med` は「季節外れの地中海」として集めたが、残った写真の多くがポルトガルやカナリア諸島（大西洋側）だったので、名前を「南ヨーロッパ」にした。`celtic` からは、南イングランド・ウェールズ・マン島・フェロー諸島らしい写真を外した。
+
+`local`・`danchi`・`night`・`celtic`・`med` は 2027-01-01 に 2 回目の検索で足した（計 77 枚）。結果が 0 件だった語：ニュータウン / Takashimadaira / Tama New Town / Ireland village main street / Irish petrol station / rural bus shelter Scotland / Hebrides house road / pebbledash houses Scotland / Connemara road house / 無人駅 / 待合室 駅 / Kominato Railway / ローカル線 / Sardinia village street。
 
 ## DOCUMERICA（1970年代のアメリカ、米国環境保護庁の記録写真）
 
