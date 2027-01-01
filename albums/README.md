@@ -55,10 +55,17 @@ URL の `ixid` は Unsplash が付ける印で、鍵ではありません。取�
 | `prairie` 穀物倉庫と給水塔 | grain elevator small town / prairie town street canada / saskatchewan grain elevator / barn silo overcast road / midwest farm house road / water tower small town |
 | `nordic` 北欧の港町 | swedish village red houses harbour overcast / norwegian harbour boathouses / danish fishing village houses / summer cottage sweden exterior / finnish small town street / boathouse archipelago sweden |
 | `caucasus` コーカサスと中央アジアの町 | georgia country small town street caucasus / armenia town street apartment / kazakhstan town street / mongolia small town houses / tbilisi courtyard balcony / uzbekistan street parked car |
-| `steppe` 草原 | （`caucasus` と同じ検索から、ゲルや草原の写真を分けた） |
+| `steppe` 草原 | （`caucasus` と同じ検索から、ゲルや草原の写真を分けた） / mongolia steppe ger / kazakhstan steppe / kyrgyzstan yurt pasture / inner mongolia grassland house |
 | `southam` 南米の南の町 | patagonia small town street houses / ushuaia street houses / chile small town street parked car / uruguay town street old car / argentina rural town street / valparaiso corrugated houses street |
 | `taiwan` 台湾の路地 | taiwan small town street / taipei old apartment building street / taiwan scooter residential alley / taiwan rural train station / keelung houses harbor / taiwan old shop front / taiwan old house street / taipei apartment alley / tainan street / taiwan rural town street / keelung street / hualien street |
 | `lighthouse` 灯台 | lighthouse keeper house overcast / small lighthouse pier overcast / lighthouse harbour fog minimal / lighthouse iceland road / red white lighthouse empty road / lighthouse japan coast |
+| `desert` 砂漠の町 | desert town street / marfa texas street / mojave desert house / joshua tree town building / desert trailer home / new mexico adobe house street |
+| `wires` 電柱と電線 | power lines houses sky / utility pole street japan / telephone poles road field / electric pole blue sky minimal / 電柱 / power lines sunset neighborhood |
+| `okinawa` 沖縄の町 | okinawa street / okinawa house / okinawa old building / setouchi town / onomichi street / japan island village street |
+| `fog` 霧の日 | foggy street houses / fog small town morning / foggy road power lines / foggy neighborhood parked car / fog parking lot / foggy field house |
+| `baltic` バルト三国の町 | estonia small town street / latvia wooden house street / lithuania town apartment blocks / riga wooden houses street / tallinn kalamaja street / baltic seaside town off season / riga street / vilnius street / kaunas street / tallinn wooden house / estonia village / latvia town |
+| `ukhouse` イギリスの住宅街 | terraced houses street england / british suburban street / english seaside terrace / council estate uk / corner shop england / brick houses street overcast uk |
+| `canal` 運河の町 | canal town houses quiet / narrowboat canal overcast / dutch canal village / canal lock house / canal towpath morning / small canal street parked bikes |
 
 次に試す語（まだ集めていないもの）：
 
@@ -75,7 +82,10 @@ URL の `ixid` は Unsplash が付ける印で、鍵ではありません。取�
 `local`・`danchi`・`night`・`celtic`・`med` は 2027-01-01 に 2 回目の検索で足した（計 77 枚）。結果が 0 件だった語：ニュータウン / Takashimadaira / Tama New Town / Ireland village main street / Irish petrol station / rural bus shelter Scotland / Hebrides house road / pebbledash houses Scotland / Connemara road house / 無人駅 / 待合室 駅 / Kominato Railway / ローカル線 / Sardinia village street。
 
 `busstop` から下の 8 テーマは 2027-01-01 の追加（202 枚）。結果が 0〜3 件だった語：bus stop japan rural / バス停 / danish fishing village houses / finnish small town street / latvia wooden house street / riga wooden houses street / estonia small town street / tallinn kalamaja street / kazakhstan town street / tbilisi courtyard balcony / patagonia small town street houses / chile small town street parked car / prairie town street canada / midwest farm house road / barn silo overcast road / taipei apartment alley / hualien street。長い語ほど 0 件になりやすいので、地名は「地名＋1 語」にする。
-`baltic`（バルト三国）も集めたが、ドイツやポーランドの海岸が多く、使える写真が足りないので見送った。`nordic` からは、カナダ（ルーネンバーグなど）の写真を外した。
+`baltic`（バルト三国）は 1 回目の検索ではドイツやポーランドの海岸が多く見送ったが、都市名＋1 語で探し直して足りた。`nordic` からは、カナダ（ルーネンバーグなど）の写真を外した。
+
+`desert` から `canal` までの 7 テーマと `steppe` の追加は 2027-01-01 の 3 回目（200 枚）。結果が 0〜5 件だった語：setouchi town / kyrgyzstan yurt pasture / new mexico adobe house street（ここまで 0 件）/ okinawa house / onomichi street / japan island village street / english seaside terrace / council estate uk / inner mongolia grassland house / mojave desert house / kazakhstan steppe。
+`okinawa` は、福岡らしい街の写真や首里城などの名所、水族館を外したので 19 枚にとどまった。`ukhouse` からは、カナダの住宅街と土産物店、廃墟を外した。
 
 ## DOCUMERICA（1970年代のアメリカ、米国環境保護庁の記録写真）
 
